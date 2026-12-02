@@ -42,8 +42,7 @@ class TruncatedSelection:
     def evolve_one_generation(self):
 
         self.spawn_children()
-        # BUG: turning off crossover
-        # self.crossover()
+        self.crossover()
         self.mutate()
         self.evaluate(self.children)
         self.select()
@@ -77,25 +76,31 @@ class TruncatedSelection:
 
 
     '''
-    Performs crossover on all children in a generation
+    Performs crossover on all children in a generatio
     '''
-    # BUG: this function gives a value error
     def crossover(self):
-
+        #Set up variable with 0, change in next steps
         num_solutions_for_crossover = 0
         #TODO: Want to select how many times it goes
-  
-        if c.NUM_SOLUTIONS_TO_CROSSOVER > (len(self.children) / 2):
-            num_solutions_for_crossover = len(self.children) /2
+
+        if c.NUM_SOLUTIONS_TO_CROSSOVER > (int(len(self.children) / 2)):
+            num_solutions_for_crossover = int(len(self.children) /2)
         else:
-            num_solutions_for_crossover = c.NUM_SOLUTIONS_TO_CROSSOVER / 2
+            num_solutions_for_crossover = int(c.NUM_SOLUTIONS_TO_CROSSOVER / 2)
 
         for idx in range(0,int(num_solutions_for_crossover)):
-            [parent1, parent2] = np.random.choice(self.children, size=2) # pick 2 random parents
-            child1 = copy.deepcopy(parent1) # initialize children as perfect copies of their parents
-            child2 = copy.deepcopy(parent2)
+            #Since self.parents is a dictionary, randomly pick two keys then index to get 2 parents
+            #(Note: Keys are index values, e.g. for 10 parents keys are 0-9)
+            children_keys = list(self.children.keys())
 
-            child1.crossover(child2)
+            key1, key2 = np.random.choice(children_keys, size=2, replace=False)
+            child1, child2 = self.children[key1], self.children[key2]
+         
+            #[parent1, parent2] = np.random.choice(self.parents, size=2) # pick 2 random parents
+            #child1 = copy.deepcopy(child1) # initialize children as perfect copies of their parents
+            #child2 = copy.deepcopy(child2)
+
+            child1.solution_crossover(child2)
 
 
     '''

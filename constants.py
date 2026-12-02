@@ -15,7 +15,7 @@ VIDEO_NAME = "test.mp4" #should end with .mp4
 
 # ----- Evolutionary Algorithm Hyperparameter Defaults -----
 
-NUM_GENERATIONS = 100
+NUM_GENERATIONS = 5
 
 POPULATION_SIZE = 10
 

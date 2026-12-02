@@ -118,7 +118,7 @@ class Simulation:
         y = self.target[1] - pos_grain[1]
 
         distance = np.sqrt(np.square(x) + np.square(y))
-
+        #print(distance)
         return distance
 
 
