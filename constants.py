@@ -4,7 +4,7 @@ SUPRESS_MESSAGES = False # turns of messages from multiprocesses
 
 PYBULLET_DEBUGGER = False # hides debugger in simulation
 
-PRINT_SEARCH_DATA = False # hides search algorithm print outs
+PRINT_SEARCH_DATA = True # hides search algorithm print outs
 
 # ----- Simulation Details -----
 
@@ -25,9 +25,9 @@ TAKE_VIDEO = True
 
 # ----- Evolutionary Algorithm Hyperparameter Defaults -----
 
-NUM_GENERATIONS = 20
+NUM_GENERATIONS = 2
 
-POPULATION_SIZE = 10
+POPULATION_SIZE = 1
 
 NUM_GRAINS_TO_CROSSOVER = 5
 

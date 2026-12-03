@@ -52,20 +52,30 @@ class Simulation:
         self.distance_normalizer = self.get_distance_to_target(10)
 
         # start video recording
-        if self.direct_or_gui == "GUI" and c.TAKE_VIDEO:
+        if self.direct_or_gui == "GUI":
 
-            video_file_name = f"CGMM_Simulation_{self.id}.mp4"
-            dir = os.path.dirname(os.path.abspath(__file__))
-            videos_dir_path = os.path.join(dir, "Videos")
+            # set camera position
+            p.resetDebugVisualizerCamera(
+                cameraDistance=(self.distance_normalizer + 0.5),
+                cameraYaw=0,
+                cameraPitch=-30,
+                cameraTargetPosition=[self.target[0], self.target[1], 1]
+            )
 
-            if not os.path.isdir(videos_dir_path):
+            if c.TAKE_VIDEO:
 
-                os.mkdir(videos_dir_path)
+                video_file_name = f"CGMM_Simulation_{self.id}.mp4"
+                dir = os.path.dirname(os.path.abspath(__file__))
+                videos_dir_path = os.path.join(dir, "Videos")
 
-            path = os.path.join(videos_dir_path, video_file_name)
+                if not os.path.isdir(videos_dir_path):
+
+                    os.mkdir(videos_dir_path)
+
+                path = os.path.join(videos_dir_path, video_file_name)
 
 
-            self.log_id = p.startStateLogging(p.STATE_LOGGING_VIDEO_MP4, path)
+                self.log_id = p.startStateLogging(p.STATE_LOGGING_VIDEO_MP4, path)
 
 
     # class destructor 
