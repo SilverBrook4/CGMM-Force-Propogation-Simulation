@@ -1,17 +1,27 @@
-# constants files
-directOrGUI = "GUI"
-SUPRESS_MESSAGES = True
-PYBULLET_DEBUGGER = False
+# ----- Logging / Information Control -----
+
+SUPRESS_MESSAGES = False # turns of messages from multiprocesses
+
+PYBULLET_DEBUGGER = False # hides debugger in simulation
+
+PRINT_SEARCH_DATA = False # hides search algorithm print outs
+
+# ----- Simulation Details -----
 
 NUM_ITERS = 500
+
 SIM_SLEEP = 0.0001
-NUM_GRAINS = 11
-NUM_GENOME_COLS = 10 #[forceObj_x, forceObj_y, dir_x, dir_y, dir_z, useForceBool, grainMass, grainFriction]
 
 FIXED_Z_FORCE = 0 #todo: sHOULD THIS BE 0 OR 90?
 
-TAKE_VIDEO = False
-VIDEO_NAME = "test.mp4" #should end with .mp4
+# ----- CGMM Details -----
+NUM_GRAINS = 11
+
+NUM_GENOME_COLS = 10 #[forceObj_x, forceObj_y, dir_x, dir_y, dir_z, useForceBool, grainMass, grainFriction]
+
+# ----- Video Recording -----
+
+TAKE_VIDEO = True
 
 # ----- Evolutionary Algorithm Hyperparameter Defaults -----
 
