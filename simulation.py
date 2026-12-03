@@ -43,7 +43,7 @@ class Simulation:
         self.id = solution_id
 
         self.genome = genome
-        self.world = World()
+        self.world = World(self.id)
         self.cgmm = CGMM(genome, self.id)
 
         # initilize values for calculating fitness
@@ -56,10 +56,10 @@ class Simulation:
 
             # set camera position
             p.resetDebugVisualizerCamera(
-                cameraDistance=(self.distance_normalizer + 0.5),
+                cameraDistance=(self.distance_normalizer * 2),
                 cameraYaw=0,
-                cameraPitch=-30,
-                cameraTargetPosition=[self.target[0], self.target[1], 1]
+                cameraPitch=-89.99,
+                cameraTargetPosition=[self.target[0] / 2, self.target[1] / 2, 1]
             )
 
             if c.TAKE_VIDEO:

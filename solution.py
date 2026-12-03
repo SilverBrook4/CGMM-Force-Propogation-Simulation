@@ -87,6 +87,15 @@ class Solution: #(genome is a solution), calls functions to create files
         pyrosim.End()
 
 
+    def create_target(self, target_x, target_y):
+
+        pyrosim.Start_SDF(f"world_{self.id}.sdf")
+
+        pyrosim.Send_Cube(name="target", pos=[target_x, target_y, 1.0], size=[0.25, 0.25, 0.25], mass=0.0)
+
+        pyrosim.End()
+
+
     def randomize_genome(self):
 
         self.genome = np.zeros((c.NUM_GRAINS, c.NUM_GENOME_COLS))
@@ -300,6 +309,7 @@ class Solution: #(genome is a solution), calls functions to create files
     def start_simulation(self, direct_or_gui):
 
         self.create_cgmm(radius=0.5, height=0.25)
+        self.create_target(target_x=self.target[0], target_y=self.target[1])
 
         # TODO: eventually replace with multi threading
         #Calls simulate.run
