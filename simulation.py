@@ -131,7 +131,7 @@ class Simulation:
 
         distance = self.get_distance_to_target(10)
 
-        distance_normalized = distance #TODO: / self.distance_normalizer
+        distance_normalized = distance / self.distance_normalizer
 
         self.fitness += distance_normalized
 

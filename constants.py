@@ -15,13 +15,21 @@ VIDEO_NAME = "test.mp4" #should end with .mp4
 
 # ----- Evolutionary Algorithm Hyperparameter Defaults -----
 
-NUM_GENERATIONS = 5
+NUM_GENERATIONS = 20
 
 POPULATION_SIZE = 10
 
 NUM_GRAINS_TO_CROSSOVER = 5
 
 NUM_SOLUTIONS_TO_CROSSOVER = 2
+
+# ----- Target Generation Bounds -----
+
+TARGET_X_MAX = 5.0
+TARGET_X_MIN = 0.5
+
+TARGET_Y_MAX = -0.5
+TARGET_Y_MIN = -5.0
 
 # ----- Gene Mutation Ranges -----
 

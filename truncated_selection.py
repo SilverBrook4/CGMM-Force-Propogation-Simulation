@@ -16,10 +16,15 @@ class TruncatedSelection:
         self.parents = {}
         self.children = {}
 
+        x = np.random.uniform(c.TARGET_X_MIN, c.TARGET_X_MAX)
+        y = np.random.uniform(c.TARGET_Y_MIN, c.TARGET_Y_MAX)
+
+        self.target = [x, y]
+
         # create starting parents
         for parent in range(self.num_parents):
 
-            self.parents[parent] = Solution(uuid.uuid4().hex)
+            self.parents[parent] = Solution(uuid.uuid4().hex, self.target)
 
 
     '''
@@ -163,6 +168,7 @@ class TruncatedSelection:
                 best_solution = solution
 
         print(f"Best Solution's Fitness: {self.parents[best_solution].get_fitness()}")
+        print(f"Target: {self.target[0]}, {self.target[1]}")
         self.parents[best_solution].clear_process()
         self.parents[best_solution].set_pipes()
         self.parents[best_solution].start_simulation("GUI")

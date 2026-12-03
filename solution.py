@@ -7,13 +7,13 @@ import random
 
 class Solution: #(genome is a solution), calls functions to create files
 
-    def __init__(self, id):
+    def __init__(self, id, target=[1,1]):
 
         self.randomize_genome()
 
         #Direction and magnitude of force, grain mass and radius TODO: Fix solution ID later
         self.id  = id
-        self.target = [1, -1]
+        self.target = target
 
         # set up multiprocessing
         self.process = None
