@@ -295,7 +295,6 @@ class Solution: #(genome is a solution), calls functions to create files
 
 
 
-
     # TODO: calls world and CGMM file creators and starts simulation
     def start_simulation(self, direct_or_gui):
 

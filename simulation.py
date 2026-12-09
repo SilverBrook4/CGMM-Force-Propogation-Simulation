@@ -118,7 +118,6 @@ class Simulation:
         y = self.target[1] - pos_grain[1]
 
         distance = np.sqrt(np.square(x) + np.square(y))
-        #print(distance)
         return distance
 
 
@@ -129,12 +128,13 @@ class Simulation:
     '''
     def update_fitness(self):
 
+        #Passing in 10 for 10 grains
         distance = self.get_distance_to_target(10)
 
-        distance_normalized = distance #TODO: / self.distance_normalizer
+        distance_normalized = distance / self.distance_normalizer
 
         self.fitness += distance_normalized
-
+        
 
     '''
     Gets the fitness of the simulation
@@ -144,4 +144,4 @@ class Simulation:
     '''
     def get_fitness(self):
 
-        return self.fitness / c.NUM_ITERS
+        return self.fitness # / c.NUM_ITERS

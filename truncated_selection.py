@@ -21,6 +21,9 @@ class TruncatedSelection:
 
             self.parents[parent] = Solution(uuid.uuid4().hex)
 
+        self.fitness_over_time = np.zeros(num_generations)
+        self.diversity_over_time = np.zeros(num_generations)
+
 
     '''
     Evolves the population over all generations
@@ -33,19 +36,21 @@ class TruncatedSelection:
 
             print(f"Generation: {generation}")
 
-            self.evolve_one_generation()
+            self.evolve_one_generation(generation)
 
 
     '''
     Processes one generation of mutation, evaluation, and selection
     '''
-    def evolve_one_generation(self):
+    def evolve_one_generation(self, gen_num):
 
         self.spawn_children()
         self.crossover()
         self.mutate()
         self.evaluate(self.children)
         self.select()
+        #self.calculate_diversity #calculate it here
+        self.store_best_fitness(gen_num)
 
 
     '''
@@ -101,6 +106,7 @@ class TruncatedSelection:
             #child2 = copy.deepcopy(child2)
 
             child1.solution_crossover(child2)
+         
 
 
     '''
@@ -145,13 +151,21 @@ class TruncatedSelection:
                 print("Parent Replaced")
 
 
+    def store_best_fitness(self, gen):
+        temp_parents = sorted(self.parents.values(), key=lambda parent: parent.fitness)
+        self.fitness_over_time[gen] = temp_parents[0].fitness
+
+
     # TODO: save fitness and simulation data for graphing and analysis
     def save_data(self):
+        #array of fitness over each generation for each test, write to file
 
+        #array of diversity over each generation for each test, write to file
+        #Best solution video
         pass
 
 
-    # TODO: run simultation with graphics on to show the best found solution
+    # TODO: run simultation with graphics on to show the best found solution in this test (at the last generation)
     def show_best_solution(self):
 
         best_solution = 0
