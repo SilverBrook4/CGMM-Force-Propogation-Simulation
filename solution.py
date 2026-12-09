@@ -7,13 +7,13 @@ import random
 
 class Solution: #(genome is a solution), calls functions to create files
 
-    def __init__(self, id):
+    def __init__(self, id, target=[1,1]):
 
         self.randomize_genome()
 
         #Direction and magnitude of force, grain mass and radius TODO: Fix solution ID later
         self.id  = id
-        self.target = [1, -1]
+        self.target = target
 
         # set up multiprocessing
         self.process = None
@@ -84,6 +84,15 @@ class Solution: #(genome is a solution), calls functions to create files
                              spinning_friction=spinning_friction)
 
         # end file creation and save
+        pyrosim.End()
+
+
+    def create_target(self, target_x, target_y):
+
+        pyrosim.Start_SDF(f"world_{self.id}.sdf")
+
+        pyrosim.Send_Cube(name="target", pos=[target_x, target_y, 1.0], size=[0.25, 0.25, 0.25], mass=0.0)
+
         pyrosim.End()
 
 
@@ -299,6 +308,7 @@ class Solution: #(genome is a solution), calls functions to create files
     def start_simulation(self, direct_or_gui):
 
         self.create_cgmm(radius=0.5, height=0.25)
+        self.create_target(target_x=self.target[0], target_y=self.target[1])
 
         # TODO: eventually replace with multi threading
         #Calls simulate.run

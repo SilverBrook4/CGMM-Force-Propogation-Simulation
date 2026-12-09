@@ -16,7 +16,10 @@ class Simulation:
 
         # shouldSleep is for if you should sleep to see the frame. Needed in run function
         # connects to physics client
-        if (direct_or_gui == "DIRECT"):
+
+        self.direct_or_gui = direct_or_gui
+
+        if (self.direct_or_gui == "DIRECT"):
 
             self.physics_client = p.connect(p.DIRECT)
             self.should_sleep = False
@@ -40,7 +43,7 @@ class Simulation:
         self.id = solution_id
 
         self.genome = genome
-        self.world = World()
+        self.world = World(self.id)
         self.cgmm = CGMM(genome, self.id)
 
         # initilize values for calculating fitness
@@ -48,26 +51,41 @@ class Simulation:
         self.fitness = 0
         self.distance_normalizer = self.get_distance_to_target(10)
 
+        # start video recording
+        if self.direct_or_gui == "GUI":
+
+            # set camera position
+            p.resetDebugVisualizerCamera(
+                cameraDistance=(self.distance_normalizer * 2),
+                cameraYaw=0,
+                cameraPitch=-89.99,
+                cameraTargetPosition=[self.target[0] / 2, self.target[1] / 2, 1]
+            )
+
+            if c.TAKE_VIDEO:
+
+                video_file_name = f"CGMM_Simulation_{self.id}.mp4"
+                dir = os.path.dirname(os.path.abspath(__file__))
+                videos_dir_path = os.path.join(dir, "Videos")
+
+                if not os.path.isdir(videos_dir_path):
+
+                    os.mkdir(videos_dir_path)
+
+                path = os.path.join(videos_dir_path, video_file_name)
+
+
+                self.log_id = p.startStateLogging(p.STATE_LOGGING_VIDEO_MP4, path)
+
 
     # class destructor 
     def __del__(self):
-
-        if c.TAKE_VIDEO:
-
-            p.stopStateLogging(self.log_id)
 
         p.disconnect()
 
 
     # Runs simulation loop and steps simulation
     def run(self):
-
-        if c.TAKE_VIDEO:
-
-            script_dir = os.path.dirname(os.path.abspath(__file__))
-            path = os.path.join(script_dir, "Videos", c.VIDEO_NAME)
-
-            self.log_id = p.startStateLogging(p.STATE_LOGGING_VIDEO_MP4, path)
 
         #Call start_simulation from solution
                 #Keep sim running
@@ -99,6 +117,10 @@ class Simulation:
             if self.should_sleep:
 
                 time.sleep(c.SIM_SLEEP)
+
+        if c.TAKE_VIDEO and self.direct_or_gui == "GUI":
+
+            p.stopStateLogging(self.log_id)
 
 
     '''
