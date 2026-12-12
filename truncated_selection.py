@@ -8,10 +8,14 @@ from solution import Solution
 class TruncatedSelection:
 
     # TODO: init the evo algorithm, create intitial parents, set up ID (uuid) for work across cores
-    def __init__(self, num_generations=c.NUM_GENERATIONS, num_parents=c.POPULATION_SIZE):
+    def __init__(self, test="test", num_test=0, use_mutation=True, use_crossover=True, num_generations=c.NUM_GENERATIONS, num_parents=c.POPULATION_SIZE):
+
+        self.name = test + str(num_test)
 
         self.num_generations = num_generations
         self.num_parents = num_parents
+        self.use_mutation = use_mutation
+        self.use_crossover = use_crossover
 
         self.parents = {}
         self.children = {}
@@ -28,6 +32,7 @@ class TruncatedSelection:
 
         self.fitness_over_time = np.zeros(num_generations)
         self.diversity_over_time = np.zeros(num_generations)
+        self.diversity_per_gene_over_time = np.zeros((num_generations, 4))
 
 
     '''
@@ -47,15 +52,15 @@ class TruncatedSelection:
     '''
     Processes one generation of mutation, evaluation, and selection
     '''
-    def evolve_one_generation(self, gen_num):
+    def evolve_one_generation(self, generation):
 
         self.spawn_children()
-        self.crossover()
-        self.mutate()
+        if self.use_crossover: self.crossover()
+        if self.use_mutation: self.mutate()
         self.evaluate(self.children)
         self.select()
-        #self.calculate_diversity #calculate it here
-        self.store_best_fitness(gen_num)
+        self.calculate_diversity(generation)
+        self.store_best_fitness(generation)
 
 
     '''
@@ -105,13 +110,13 @@ class TruncatedSelection:
 
             key1, key2 = np.random.choice(children_keys, size=2, replace=False)
             child1, child2 = self.children[key1], self.children[key2]
-         
+
             #[parent1, parent2] = np.random.choice(self.parents, size=2) # pick 2 random parents
             #child1 = copy.deepcopy(child1) # initialize children as perfect copies of their parents
             #child2 = copy.deepcopy(child2)
 
             child1.solution_crossover(child2)
-         
+
 
 
     '''
@@ -156,18 +161,69 @@ class TruncatedSelection:
                 print("Parent Replaced")
 
 
-    def store_best_fitness(self, gen):
+    def store_best_fitness(self, generation):
+
         temp_parents = sorted(self.parents.values(), key=lambda parent: parent.fitness)
-        self.fitness_over_time[gen] = temp_parents[0].fitness
+        self.fitness_over_time[generation] = temp_parents[0].fitness
+
+
+    def calculate_diversity(self, generation):
+
+        std_per_gene = []
+        population_masses = np.zeros((c.NUM_GRAINS, self.num_parents))
+        population_lateral_frictions = np.zeros((c.NUM_GRAINS, self.num_parents))
+        population_rolling_frictions = np.zeros((c.NUM_GRAINS, self.num_parents))
+        population_spinning_frictions = np.zeros((c.NUM_GRAINS, self.num_parents))
+
+        for index_p, cgmm in enumerate(self.parents):
+
+            for index_g, grain in enumerate(self.parents[index_p].genome):
+
+                population_masses[index_g][index_p] = grain[6]
+                population_lateral_frictions[index_g][index_p] = grain[7]
+                population_rolling_frictions[index_g][index_p] = grain[8]
+                population_spinning_frictions[index_g][index_p] = grain[9]
+
+        diversity_of_genes_across_grains = np.zeros((4, c.NUM_GRAINS))
+        for i in range(c.NUM_GRAINS):
+
+            diversity_of_genes_across_grains[0][i] = np.std(population_masses[i]) / (c.MASS_MAX - c.MASS_MIN)
+            diversity_of_genes_across_grains[1][i] = np.std(population_lateral_frictions[i]) / (c.FRICTION_MAX - c.FRICTION_MIN)
+            diversity_of_genes_across_grains[2][i] = np.std(population_rolling_frictions[i]) / (c.FRICTION_MAX - c.FRICTION_MIN)
+            diversity_of_genes_across_grains[3][i] = np.std(population_spinning_frictions[i]) / (c.FRICTION_MAX - c.FRICTION_MIN)
+
+        for i in range(4):
+
+            std_per_gene.append(np.mean(diversity_of_genes_across_grains[i]))
+
+        diversity = np.mean(std_per_gene)
+        self.diversity_over_time[generation] = diversity
+        self.diversity_per_gene_over_time[generation] = std_per_gene
+
 
 
     # TODO: save fitness and simulation data for graphing and analysis
     def save_data(self):
-        #array of fitness over each generation for each test, write to file
 
-        #array of diversity over each generation for each test, write to file
-        #Best solution video
-        pass
+        fitness_file_name = f"FitnessOverTime_{self.name}.npy"
+        diversity_file_name = f"DiversityOverTime_{self.name}.npy"
+        gene_diversity_name = f"GeneDiversityOverTime_{self.name}.npy"
+
+        dir = os.path.dirname(os.path.abspath(__file__))
+        data_dir_path = os.path.join(dir, "Data")
+
+        if not os.path.isdir(data_dir_path):
+
+            os.mkdir(data_dir_path)
+
+        path = os.path.join(data_dir_path, fitness_file_name)
+        np.save(path, self.fitness_over_time)
+
+        path = os.path.join(data_dir_path, diversity_file_name)
+        np.save(path, self.diversity_over_time)
+
+        path = os.path.join(data_dir_path, gene_diversity_name)
+        np.save(path, self.diversity_per_gene_over_time)
 
 
     # run simultation with graphics on to show the best found solution in this test (at the last generation)

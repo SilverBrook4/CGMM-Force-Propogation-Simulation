@@ -295,7 +295,7 @@ class Solution: #(genome is a solution), calls functions to create files
                 temp = self.genome.copy()
                 self.genome[grain_idx][1:10] = solution2.genome[grain_idx][1:10] # take the point between the crossover points and swap in the genes from the other parent
                 solution2.genome[grain_idx][1:10] = temp[grain_idx][1:10]
-            
+
             #Else (grain does not have an input force), allow only idxs 6-10 to be evolved
             else:
                 temp = self.genome.copy()
@@ -304,19 +304,15 @@ class Solution: #(genome is a solution), calls functions to create files
 
 
 
-    # TODO: calls world and CGMM file creators and starts simulation
     def start_simulation(self, direct_or_gui):
 
         self.create_cgmm(radius=0.5, height=0.25)
         self.create_target(target_x=self.target[0], target_y=self.target[1])
 
-        # TODO: eventually replace with multi threading
-        #Calls simulate.run
         self.process = Process(target=run, args=(direct_or_gui, self.id, c.SUPRESS_MESSAGES, self.genome, self.target, self.child_connection)) #simulate.run
         self.process.start()
 
 
-    # TODO: waits for simulation to end and retrieves fitness (might not need to be implemented now)
     def wait_for_simulation_to_end(self):
 
         self.fitness = float(self.parent_connection.recv())

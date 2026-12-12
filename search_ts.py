@@ -2,9 +2,9 @@ from truncated_selection import TruncatedSelection
 import numpy as np
 import constants as c
 
-def run():
+def run(test, num_test, use_mutation, use_crossover):
 
-    test = TruncatedSelection()
+    test = TruncatedSelection(test=test, num_test=num_test, use_mutation=use_mutation, use_crossover=use_crossover)
 
     test.evolve()
 
@@ -18,4 +18,4 @@ def run():
 
 if __name__ == "__main__":
 
-    run()
+    run("test", 1, True, False)
