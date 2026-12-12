@@ -156,7 +156,7 @@ class Simulation:
         distance_normalized = distance / self.distance_normalizer
 
         self.fitness += distance_normalized
-        
+
 
     '''
     Gets the fitness of the simulation
@@ -166,4 +166,4 @@ class Simulation:
     '''
     def get_fitness(self):
 
-        return self.fitness # / c.NUM_ITERS
+        return self.fitness / c.NUM_ITERS

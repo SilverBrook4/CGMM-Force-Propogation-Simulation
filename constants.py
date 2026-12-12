@@ -1,6 +1,6 @@
 # ----- Logging / Information Control -----
 
-SUPRESS_MESSAGES = False # turns of messages from multiprocesses
+SUPRESS_MESSAGES = True # turns of messages from multiprocesses
 
 PYBULLET_DEBUGGER = False # hides debugger in simulation
 
@@ -27,7 +27,7 @@ TAKE_VIDEO = True
 
 NUM_RUNS = 20
 
-NUM_GENERATIONS = 100
+NUM_GENERATIONS = 4
 
 POPULATION_SIZE = 20
 

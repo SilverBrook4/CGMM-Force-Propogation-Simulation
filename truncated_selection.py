@@ -170,7 +170,7 @@ class TruncatedSelection:
         pass
 
 
-    # TODO: run simultation with graphics on to show the best found solution in this test (at the last generation)
+    # run simultation with graphics on to show the best found solution in this test (at the last generation)
     def show_best_solution(self):
 
         best_solution = 0

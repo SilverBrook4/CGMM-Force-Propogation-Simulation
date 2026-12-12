@@ -18,10 +18,4 @@ def run():
 
 if __name__ == "__main__":
 
-    #TODO: Here is where we'd do the run multiple times?
-
-    fitness_runs_gens = np.zeros((c.NUM_RUNS, c.NUM_GENERATIONS))
-    diversity_runs_gens = np.zeros((c.NUM_RUNS, c.NUM_GENERATIONS))
-    for i in range(0, c.NUM_RUNS):
-        run()
-        
+    run()
