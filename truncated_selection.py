@@ -44,7 +44,7 @@ class TruncatedSelection:
 
         for generation in range(self.num_generations):
 
-            print(f"Generation: {generation}")
+            if c.PRINT_SEARCH_DATA: print(f"Generation: {generation}")
 
             self.evolve_one_generation(generation)
 
@@ -149,7 +149,7 @@ class TruncatedSelection:
             parent_fitness = self.parents[family].get_fitness()
             child_fitness = self.children[family].get_fitness()
 
-            print(f"parent: {parent_fitness} || child: {child_fitness}")
+            if c.PRINT_SEARCH_DATA: print(f"parent: {parent_fitness} || child: {child_fitness}")
 
             # if child is more fit than parent, replace parent with child
             if child_fitness <= parent_fitness:
@@ -158,7 +158,7 @@ class TruncatedSelection:
                 self.children[family].clear_process()
 
                 self.parents[family] = copy.deepcopy(self.children[family])
-                print("Parent Replaced")
+                if c.PRINT_SEARCH_DATA: print("Parent Replaced")
 
 
     def store_best_fitness(self, generation):

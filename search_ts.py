@@ -18,4 +18,8 @@ def run(test, num_test, use_mutation, use_crossover):
 
 if __name__ == "__main__":
 
-    run("test", 1, True, False)
+    for i in range(c.NUM_RUNS):
+
+        run("MutationNoCrossover", i, True, False)
+        run("CrossoverNoMutation", i, False, True)
+        run("MutationAndCrossover", i, True, True)
