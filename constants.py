@@ -25,7 +25,7 @@ TAKE_VIDEO = True
 
 # ----- Evolutionary Algorithm Hyperparameter Defaults -----
 
-NUM_RUNS = 2
+NUM_RUNS = 20
 
 NUM_GENERATIONS = 1000
 
