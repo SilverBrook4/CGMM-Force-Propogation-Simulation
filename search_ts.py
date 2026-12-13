@@ -23,3 +23,7 @@ if __name__ == "__main__":
         run("MutationNoCrossover", i, True, False)
         run("CrossoverNoMutation", i, False, True)
         run("MutationAndCrossover", i, True, True)
+
+
+
+
